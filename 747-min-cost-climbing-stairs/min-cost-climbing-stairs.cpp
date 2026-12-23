@@ -14,15 +14,19 @@ public:
     //     vector<int>dp(n+1,-1);//first step-->creating dp of n+1
     //     return f(n,cost,dp);//top is imaginery hence you have to go till m because is after n 
     // }
+
+    // tabulation
      int minCostClimbingStairs(vector<int>& cost) {
         int n =cost.size();
+        // first step --> creating dp array
         vector<int>dp(n+1,-1);
+        //second step ---> writing base case
         dp[0]=0;
         dp[1]=0;
         for(int i=2;i<=n;i++){
             int left= dp[i-1]+cost[i-1];
             int right=dp[i-2]+cost[i-2];
-
+        // storing all content in dp array
             dp[i]= min(left,right);
         }
         return dp[n];
